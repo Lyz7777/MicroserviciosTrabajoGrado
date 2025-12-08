@@ -407,35 +407,7 @@ public class SubmissionService implements ISubmissionService {
         IdentityClient.UserBasicInfo userInfo = identityClient.getUserById(Long.valueOf(userId));
         log.info("✅ Usuario responsable obtenido: {}", userInfo != null ? userInfo.getNombreCompleto() : "DESCONOCIDO");
 
-<<<<<<< HEAD
         // 10. Publicar evento a Progress Tracking
-=======
-        // 10. Obtener información completa del director
-        IdentityClient.UserBasicInfo directorInfo = identityClient.getUserById(actualizado.getDocenteDirectorId());
-        String directorNombre = directorInfo != null ? directorInfo.getNombreCompleto() : "Director Desconocido";
-
-        // 11. Obtener información del codirector (si existe)
-        String codirectorNombre = null;
-        if (actualizado.getDocenteCodirectorId() != null) {
-            IdentityClient.UserBasicInfo codirectorInfo = identityClient.getUserById(actualizado.getDocenteCodirectorId());
-            codirectorNombre = codirectorInfo != null ? codirectorInfo.getNombreCompleto() : "Codirector Desconocido";
-        }
-
-        // 12. Obtener información completa del estudiante 1 (incluyendo programa)
-        IdentityClient.UserBasicInfo estudiante1Info = identityClient.getUserById(actualizado.getEstudiante1Id());
-        String estudiante1Nombre = estudiante1Info != null ? estudiante1Info.getNombreCompleto() : "Estudiante Desconocido";
-        String programa = "DESCONOCIDO";
-        if (estudiante1Info != null && estudiante1Info.programa() != null) {
-            programa = estudiante1Info.programa();
-        }
-
-        // 13. Verificar si hay segundo estudiante (el modelo actual solo tiene estudianteId, no estudiante2Id)
-        // Por ahora dejamos estos campos como null hasta que el modelo se actualice
-        String estudiante2Nombre = null;
-        Long estudiante2Id = null;
-
-        // 14. Publicar evento a Progress Tracking con información completa
->>>>>>> 4f11f51 (Correcciones submission aplicadas + eventos a tracking para anteproyectos)
         FormatoAReenviadoEvent event = FormatoAReenviadoEvent.builder()
                 .proyectoId(actualizado.getId())
                 .version(actualizado.getNumeroIntentos())
@@ -444,17 +416,6 @@ public class SubmissionService implements ISubmissionService {
                 .usuarioResponsableId(Long.valueOf(userId))
                 .usuarioResponsableNombre(userInfo != null ? userInfo.getNombreCompleto() : "DESCONOCIDO")
                 .usuarioResponsableRol("DOCENTE")
-<<<<<<< HEAD
-=======
-                // ✨ Información completa del proyecto
-                .directorId(actualizado.getDocenteDirectorId())
-                .directorNombre(directorNombre)
-                .codirectorId(actualizado.getDocenteCodirectorId())
-                .codirectorNombre(codirectorNombre)
-                .estudiante1Id(actualizado.getEstudiante1Id())
-                .estudiante1Nombre(estudiante1Nombre)
-                .estudiante2Id(estudiante2Id)
->>>>>>> 4f11f51 (Correcciones submission aplicadas + eventos a tracking para anteproyectos)
                 .build();
 
         log.info("📤 Publicando evento FormatoAReenviado para proyecto: {} versión: {}",

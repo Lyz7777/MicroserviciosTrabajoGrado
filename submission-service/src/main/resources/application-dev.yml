@@ -41,16 +41,18 @@ identity:
   base-url: ${IDENTITY_SERVICE_URL:http://identity:8081}
   timeout-ms: 3000
 
-service:
-  internal:
-    token: ${SERVICE_INTERNAL_TOKEN:default-token-only-for-dev}
-
-# Configuración de notificaciones
+# Cliente HTTP para Notification Service
 notification:
+  base-url: ${NOTIFICATION_SERVICE_URL:http://notification:8083}
+  timeout-ms: 3000
   # Emails por defecto (TEMPORAL - deberían obtenerse del identity-service)
   default:
     coordinador-email: ${COORDINADOR_EMAIL:coordinador@unicauca.edu.co}
     jefe-departamento-email: ${JEFE_DEPARTAMENTO_EMAIL:jefe.departamento@unicauca.edu.co}
+
+service:
+  internal:
+    token: ${SERVICE_INTERNAL_TOKEN:default-token-only-for-dev}
 
 # Logging
 logging:
@@ -80,10 +82,10 @@ management:
 # Swagger/OpenAPI Configuration
 springdoc:
   api-docs:
-    path: /api-docs
+    path: /v3/api-docs
     enabled: true
   swagger-ui:
-    path: /swagger-ui.html
+    path: /swagger-ui/index.html
     enabled: true
     tags-sorter: alpha
     operations-sorter: alpha
@@ -91,8 +93,6 @@ springdoc:
     display-request-duration: true
     filter: false
   show-actuator: false
-  default-produces-media-type: application/json
-  default-consumes-media-type: application/json
   default-produces-media-type: application/json
   default-consumes-media-type: application/json
 

@@ -18,13 +18,15 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
-    path: /swagger-ui.html
+    path: /swagger-ui/index.html
     tags-sorter: alpha
     operations-sorter: alpha
     doc-expansion: none
     display-request-duration: true
+    url: /v3/api-docs
   show-actuator: true
   default-consumes-media-type: application/json
   default-produces-media-type: application/json
+  writer-with-default-pretty-printer: true
 
 
